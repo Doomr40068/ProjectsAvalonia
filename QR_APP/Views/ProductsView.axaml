@@ -1,0 +1,72 @@
+﻿<UserControl xmlns="https://github.com/avaloniaui"
+			 xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+			 xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+			 xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+			 mc:Ignorable="d" d:DesignWidth="800" d:DesignHeight="450"
+			 x:Class="QR_APP.ProductsView"
+			 xmlns:vm="using:QR_APP.ViewModels"
+			 x:DataType="vm:MainViewModel">
+
+	<Grid>
+		<Grid.ColumnDefinitions>
+			<ColumnDefinition/>
+			<ColumnDefinition/>
+		</Grid.ColumnDefinitions>
+		<Grid.RowDefinitions>
+			<RowDefinition Height="100" />
+			<RowDefinition/>
+		</Grid.RowDefinitions>
+
+		<Grid Background="#c0ff00"  Grid.Row="0" Grid.ColumnSpan="2" >
+			<TextBlock Text="Зомби чипсы" Foreground="White"  FontSize="40" Margin="10 10 0 0" />
+			<Expander VerticalAlignment="Center" Margin="0 0 10 0" HorizontalAlignment="Right">
+				<Expander.Header>
+					<StackPanel Orientation="Horizontal" >
+						<Image Source="\Assets\Ava.png" Height="30" Width="30" />
+						<TextBlock Foreground="Black" Text="Name"/>
+					</StackPanel>
+				</Expander.Header>			
+			</Expander>
+		</Grid>
+		
+		<ListBox Background="#c0ff00" Grid.Row="2" ItemsSource="{Binding ListProducts}" >
+			<ListBox.ItemTemplate>
+				<DataTemplate>
+					<Border CornerRadius="5" Background="White" Padding="10" BorderBrush="#ffff01" BorderThickness="1" >
+						<StackPanel Spacing="15" Height="160" >
+							<TextBlock FontSize="40" Text="{Binding Name}" />
+							<TextBlock FontSize="24" Text="{Binding Description}" />
+							<StackPanel>
+								<StackPanel Orientation="Horizontal">
+									<TextBlock Text="Цена:"/>
+									<TextBlock Text="{Binding Price}"/>
+								</StackPanel>
+								<StackPanel Orientation="Horizontal">
+									<TextBlock Text="Осталось шт:"/>
+									<TextBlock Text="{Binding Cost}"/>
+								</StackPanel>
+							</StackPanel>
+						</StackPanel>
+					</Border>
+				</DataTemplate>
+			</ListBox.ItemTemplate>
+		</ListBox>
+
+		<Grid Grid.RowSpan="2" Grid.Column="2">
+			<Grid.RowDefinitions>
+				<RowDefinition/>
+				<RowDefinition/>
+			</Grid.RowDefinitions>
+			<StackPanel Orientation="Horizontal"  >
+				<Image Source="{Binding QrImage1}" Width="150" Height="150" />
+				<Image Source="{Binding QrImage2}" Width="150" Height="150" />
+			</StackPanel>
+			<StackPanel Orientation="Horizontal" Grid.Row="1" Grid.Column="1" >
+				<Button Content="Добавить"/>
+				<Button Content="Удалить"/>
+				<Button Content="Редкатировать"/>
+			</StackPanel>
+		</Grid>
+	</Grid>
+
+</UserControl>

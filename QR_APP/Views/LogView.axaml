@@ -1,0 +1,58 @@
+﻿<UserControl xmlns="https://github.com/avaloniaui"
+			 xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+			 xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+			 xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+			 mc:Ignorable="d" d:DesignWidth="800" d:DesignHeight="450"
+			 x:Class="QR_APP.LogView"
+			 xmlns:vm="using:QR_APP.ViewModels"
+			 x:DataType="vm:MainViewModel">
+	<Grid Background="White" >
+		<Border HorizontalAlignment="Left" Width="100" >
+			<Border.Background>
+				<LinearGradientBrush StartPoint="80%,-3.5%" EndPoint="0%,100%">
+					<GradientStop Color="#ffff01" Offset="0.00" />
+					<GradientStop Color="#ffff01" Offset="0.25" />
+					<GradientStop Color="#c0ff00" Offset="0.25" />
+					<GradientStop Color="#c0ff00" Offset="0.50" />
+					<GradientStop Color="#80ff00" Offset="0.50" />
+					<GradientStop Color="#80ff00" Offset="0.75" />
+					<GradientStop Color="#52f915" Offset="0.75" />
+					<GradientStop Color="#52f915" Offset="1.00" />
+				</LinearGradientBrush>
+			</Border.Background>
+		</Border>
+		<StackPanel HorizontalAlignment="Center" >
+			<Image Source="\Assets\logo.png" Height="200" Width="200" />
+			<TextBlock Text="Зомби чипсы" Margin="0 0 0 15" TextAlignment="Center" FontSize="40" Foreground="Green" FontWeight="Bold"/>
+
+			<StackPanel Orientation="Horizontal" HorizontalAlignment="Center"  Margin="0,10" IsVisible="{Binding CaptchaVisible}">
+				<TextBlock Text="{Binding CaptchaCode}" FontSize="24" FontWeight="Bold"
+						   Background="LightGray" Padding="10,5" Margin="0,0,10,0"/>
+				<TextBox HorizontalAlignment="Center" Text="{Binding CaptchaInput}" Watermark="Введите код с картинки" Width="150"/>
+				<Button Command="{Binding CaptchaVerified}"  Margin="10 0 0 0" CornerRadius="0" VerticalContentAlignment="Center" VerticalAlignment="Stretch" Content="Chek" Foreground="White" Background="LightGray" />
+			</StackPanel>
+
+			<TextBlock Text="{Binding ErrorText}" Foreground="Red" />
+
+			<TextBox Margin="0 0 0 15" Text="{Binding LoginInput}" BorderBrush="{Binding ErrorData}" Watermark="Login" />
+
+			<TextBox Watermark="Password" PasswordChar="#" BorderBrush="{Binding ErrorData}" Text="{Binding PasswordInput}" RevealPassword="True" />
+
+			<Button Content="Войти" IsEnabled="{Binding LoginEnebled}" Background="#80ff00" Command="{Binding Login}"  HorizontalAlignment="Center" Margin="0 15 0 0" ></Button>
+		</StackPanel>
+		<Border HorizontalAlignment="Right" Width="100" >
+			<Border.Background>
+				<LinearGradientBrush StartPoint="0%,0%" EndPoint="100%,100%">
+					<GradientStop Color="#ffff01" Offset="0.00" />
+					<GradientStop Color="#ffff01" Offset="0.25" />
+					<GradientStop Color="#c0ff00" Offset="0.25" />
+					<GradientStop Color="#c0ff00" Offset="0.50" />
+					<GradientStop Color="#80ff00" Offset="0.50" />
+					<GradientStop Color="#80ff00" Offset="0.75" />
+					<GradientStop Color="#52f915" Offset="0.75" />
+					<GradientStop Color="#52f915" Offset="1.00" />
+				</LinearGradientBrush>
+			</Border.Background>
+		</Border>
+	</Grid>
+</UserControl>

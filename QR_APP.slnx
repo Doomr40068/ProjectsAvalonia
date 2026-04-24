@@ -1,0 +1,11 @@
+<Solution>
+  <Project Path="QR_APP.Android/QR_APP.Android.csproj">
+    <Deploy />
+  </Project>
+  <Project Path="QR_APP.Browser/QR_APP.Browser.csproj" />
+  <Project Path="QR_APP.Desktop/QR_APP.Desktop.csproj" />
+  <Project Path="QR_APP.iOS/QR_APP.iOS.csproj">
+    <Deploy />
+  </Project>
+  <Project Path="QR_APP/QR_APP.csproj" />
+</Solution>
