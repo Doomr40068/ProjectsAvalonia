@@ -7,66 +7,179 @@
 			 xmlns:vm="using:QR_APP.ViewModels"
 			 x:DataType="vm:MainViewModel">
 
+
+
+	<UserControl.KeyBindings>
+		<KeyBinding Command="{Binding OpenExpander}"/>
+	</UserControl.KeyBindings>
+
+
 	<Grid>
 		<Grid.ColumnDefinitions>
 			<ColumnDefinition/>
 			<ColumnDefinition/>
 		</Grid.ColumnDefinitions>
 		<Grid.RowDefinitions>
-			<RowDefinition Height="100" />
+			<RowDefinition Height="110" />
 			<RowDefinition/>
 		</Grid.RowDefinitions>
 
-		<Grid Background="#c0ff00"  Grid.Row="0" Grid.ColumnSpan="2" >
-			<TextBlock Text="Зомби чипсы" Foreground="White"  FontSize="40" Margin="10 10 0 0" />
-			<Expander VerticalAlignment="Center" Margin="0 0 10 0" HorizontalAlignment="Right">
-				<Expander.Header>
-					<StackPanel Orientation="Horizontal" >
-						<Image Source="\Assets\Ava.png" Height="30" Width="30" />
-						<TextBlock Foreground="Black" Text="Name"/>
-					</StackPanel>
-				</Expander.Header>			
-			</Expander>
-		</Grid>
-		
-		<ListBox Background="#c0ff00" Grid.Row="2" ItemsSource="{Binding ListProducts}" >
-			<ListBox.ItemTemplate>
-				<DataTemplate>
-					<Border CornerRadius="5" Background="White" Padding="10" BorderBrush="#ffff01" BorderThickness="1" >
-						<StackPanel Spacing="15" Height="160" >
-							<TextBlock FontSize="40" Text="{Binding Name}" />
-							<TextBlock FontSize="24" Text="{Binding Description}" />
-							<StackPanel>
-								<StackPanel Orientation="Horizontal">
-									<TextBlock Text="Цена:"/>
-									<TextBlock Text="{Binding Price}"/>
-								</StackPanel>
-								<StackPanel Orientation="Horizontal">
-									<TextBlock Text="Осталось шт:"/>
-									<TextBlock Text="{Binding Cost}"/>
-								</StackPanel>
-							</StackPanel>
-						</StackPanel>
-					</Border>
-				</DataTemplate>
-			</ListBox.ItemTemplate>
-		</ListBox>
+		<Grid Grid.Row="0" Grid.ColumnSpan="2">
+			<Grid.Styles>
+				<Style Selector="Grid">
+					<Style.Animations>
+						<Animation Duration="0:0:5.5" IterationCount="Infinite">
+							<KeyFrame Cue="0%">
+								<Setter Property="Background">
+									<LinearGradientBrush StartPoint="0%,0%" EndPoint="100%,100%">
+										<GradientStop Color="#ffff01" Offset="0.00" />
+										<GradientStop Color="#c0ff00" Offset="0.25" />
+										<GradientStop Color="#80ff00" Offset="0.50" />
+										<GradientStop Color="#52f915" Offset="0.75" />
+									</LinearGradientBrush>
+								</Setter>
+							</KeyFrame>
+							<KeyFrame Cue="25%">
+								<Setter Property="Background">
+									<LinearGradientBrush StartPoint="0%,0%" EndPoint="100%,100%">
+										<GradientStop Color="#52f915" Offset="0.00" />
+										<GradientStop Color="#ffff01" Offset="0.25" />
+										<GradientStop Color="#c0ff00" Offset="0.50" />
+										<GradientStop Color="#80ff00" Offset="0.75" />
+									</LinearGradientBrush>
+								</Setter>
+							</KeyFrame>
+							<KeyFrame Cue="50%">
+								<Setter Property="Background">
+									<LinearGradientBrush StartPoint="0%,0%" EndPoint="100%,100%">
+										<GradientStop Color="#80ff00" Offset="0.00" />
+										<GradientStop Color="#52f915" Offset="0.25" />
+										<GradientStop Color="#ffff01" Offset="0.50" />
+										<GradientStop Color="#c0ff00" Offset="0.75" />
+									</LinearGradientBrush>
+								</Setter>
+							</KeyFrame>
+							<KeyFrame Cue="75%">
+								<Setter Property="Background">
+									<LinearGradientBrush StartPoint="0%,0%" EndPoint="100%,100%">
+										<GradientStop Color="#c0ff00" Offset="0.00" />
+										<GradientStop Color="#80ff00" Offset="0.25" />
+										<GradientStop Color="#52f915" Offset="0.50" />
+										<GradientStop Color="#ffff01" Offset="0.75" />
+									</LinearGradientBrush>
+								</Setter>
+							</KeyFrame>
+							<KeyFrame Cue="100%">
+								<Setter Property="Background">
+									<LinearGradientBrush StartPoint="0%,0%" EndPoint="100%,100%">
+										<GradientStop Color="#ffff01" Offset="0.00" />
+										<GradientStop Color="#c0ff00" Offset="0.25" />
+										<GradientStop Color="#80ff00" Offset="0.50" />
+										<GradientStop Color="#52f915" Offset="0.75" />
+									</LinearGradientBrush>
+								</Setter>
+							</KeyFrame>
+						</Animation>
+					</Style.Animations>
+				</Style>
+			</Grid.Styles>
+			<Image Source="\Assets\logo.png" HorizontalAlignment="Left" Height="100" Width="100" />
+			<TextBlock Text="ЗОМБИ ЧИПСЫ" FontFamily="{StaticResource Fugaz}" VerticalAlignment="Center" Foreground="White" HorizontalAlignment="Center" FontSize="40"/>
 
-		<Grid Grid.RowSpan="2" Grid.Column="2">
+		</Grid>
+		<Expander Name="Expandera" IsExpanded="{Binding Open}" ZIndex="50" Grid.Column="2" VerticalAlignment="Center" Margin="0 0 10 0" HorizontalAlignment="Right">
+			<Expander.Header>
+				<StackPanel Orientation="Horizontal" >
+					<Image Source="\Assets\Ava.png" Height="30" Width="30" />
+					<TextBlock VerticalAlignment="Center" Text="Name"/>
+				</StackPanel>
+
+
+			</Expander.Header>
+
+			<StackPanel Spacing="10" Orientation="Horizontal">
+				<Button VerticalContentAlignment="Center" Command="{Binding Exit}" Padding="4" Content="Выйти" />
+				<ToggleSwitch IsChecked="{Binding IsDarkMode}">
+					<ToggleSwitch.OnContent>
+						<Image Source="\Assets\Moon.png" Height="16" Width="16" />
+					</ToggleSwitch.OnContent>
+					<ToggleSwitch.OffContent>
+						<Image Source="\Assets\Sun.png" Height="16" Width="16" />
+					</ToggleSwitch.OffContent>
+				</ToggleSwitch>
+			</StackPanel>
+		</Expander>
+
+
+		<Grid Grid.Row="2" Grid.Column="0">
 			<Grid.RowDefinitions>
-				<RowDefinition/>
+				<RowDefinition Height="40"/>
 				<RowDefinition/>
 			</Grid.RowDefinitions>
-			<StackPanel Orientation="Horizontal"  >
-				<Image Source="{Binding QrImage1}" Width="150" Height="150" />
-				<Image Source="{Binding QrImage2}" Width="150" Height="150" />
-			</StackPanel>
-			<StackPanel Orientation="Horizontal" Grid.Row="1" Grid.Column="1" >
-				<Button Content="Добавить"/>
-				<Button Content="Удалить"/>
-				<Button Content="Редкатировать"/>
-			</StackPanel>
+			<Border Background="Black">
+				<TextBlock Text="Список Продуктов" FontFamily="{StaticResource Swanston}" Foreground="White" TextAlignment="Center" FontSize="22" VerticalAlignment="Center"  ></TextBlock>
+			</Border>
+			<ListBox Background="{DynamicResource BlockBack}" Grid.Row="2" SelectedItem="{Binding SelItem}" ItemsSource="{Binding ListProducts}" >
+				<ListBox.ItemTemplate>
+					<DataTemplate>
+						<Border CornerRadius="5" Background="{DynamicResource BorderBlockBack}" Padding="10" >
+							<StackPanel Spacing="15" Height="160" >
+								<TextBlock FontSize="40" Text="{Binding Name}" />
+								<TextBlock FontSize="24" Text="{Binding Description}" />
+								<StackPanel>
+									<StackPanel Orientation="Horizontal">
+										<TextBlock Text="Цена:"/>
+										<TextBlock Text="{Binding Price}"/>
+									</StackPanel>
+									<StackPanel Orientation="Horizontal">
+										<TextBlock Text="Осталось шт:"/>
+										<TextBlock Text="{Binding Cost}"/>
+									</StackPanel>
+								</StackPanel>
+							</StackPanel>
+						</Border>
+					</DataTemplate>
+				</ListBox.ItemTemplate>
+			</ListBox>
 		</Grid>
+
+		<Border Grid.Row="2" BorderBrush="Black" BorderThickness="1" Grid.Column="2" >
+			<Grid  Margin="0 0 10 0 " >
+				<Grid.RowDefinitions>
+					<RowDefinition Height="100"/>
+					<RowDefinition/>
+				</Grid.RowDefinitions>
+				<StackPanel Orientation="Horizontal" HorizontalAlignment="Left" Margin="10" VerticalAlignment="Center" Spacing="15"  >
+					<Image Source="{Binding QrImage1}" Width="100" Height="100" />
+					<Image Source="{Binding QrImage2}" Width="100" Height="100" />
+				</StackPanel>
+				<StackPanel HorizontalAlignment="Right" Margin="20">
+					<Button Content="🛒" Command="{Binding ToCart}" />
+				</StackPanel>
+				<Grid Margin="10 0 10 0" HorizontalAlignment="Right" Grid.Row="1" Grid.ColumnSpan="2" >
+					<Grid.ColumnDefinitions>
+						<ColumnDefinition/>
+						<ColumnDefinition/>
+					</Grid.ColumnDefinitions>
+
+					<TextBlock Text="{Binding NoElements}"/>
+
+					<StackPanel Spacing="10" VerticalAlignment="Center" Margin="0 0 20 0" Width="180" Grid.Column="0" >
+						<TextBox Watermark="Название" Text="{Binding NameProduct}" VerticalContentAlignment="Center" Height="34" />
+						<TextBox Watermark="Описание" Text="{Binding DescriptionProduct}" VerticalContentAlignment="Center" Height="34" />
+						<TextBox Watermark="Цена" Text="{Binding PriceProduct}" VerticalContentAlignment="Center" Height="34" />
+						<TextBox Watermark="Количество" Text="{Binding CostProduct}" VerticalContentAlignment="Center" Height="34" />
+					</StackPanel>
+					<StackPanel Grid.Column="1" VerticalAlignment="Center" Orientation="Vertical" Spacing="10" HorizontalAlignment="Right" >
+						<Button Height="34" Command="{Binding AddProduct}" Content="Добавить" VerticalContentAlignment="Center" HorizontalContentAlignment="Center" HorizontalAlignment="Stretch" />
+						<Button Height="34" Command="{Binding DeleteProduct}" Content="Удалить" VerticalContentAlignment="Center" HorizontalContentAlignment="Center" HorizontalAlignment="Stretch" />
+						<Button Height="34" Command="{Binding ReProduct}" Content="Редкатировать" VerticalContentAlignment="Center" HorizontalContentAlignment="Center" HorizontalAlignment="Stretch" />
+					</StackPanel>
+				</Grid>
+			</Grid>
+		</Border>
 	</Grid>
+
+
 
 </UserControl>

@@ -16,6 +16,7 @@
     <PackageVersion Include="Avalonia.Browser" Version="12.0.1" />
     <PackageVersion Include="Avalonia.Android" Version="12.0.1" />
     <PackageVersion Include="CaptchaForAvalonia" Version="1.1.1" />
+    <PackageVersion Include="IconPacks.Avalonia" Version="2.0.0" />
     <PackageVersion Include="Microsoft.EntityFrameworkCore" Version="8.0.20" />
     <PackageVersion Include="Microsoft.EntityFrameworkCore.Design" Version="8.0.20" />
     <PackageVersion Include="Microsoft.EntityFrameworkCore.SqlServer" Version="8.0.20" />
